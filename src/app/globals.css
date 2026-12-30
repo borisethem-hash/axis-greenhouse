@@ -1,0 +1,72 @@
+@import "tailwindcss";
+
+@theme {
+  --color-forest: #123e35;
+  --color-forest-deep: #0c2e27;
+  --color-teal: #087b71;
+  --color-teal-soft: #e2f0ed;
+  --color-paper: #f5f7f3;
+  --color-mist: #e9efea;
+  --color-line: #d8dfd9;
+  --color-ink: #192c29;
+  --color-mute: #566762;
+  --color-critical: #b3261e;
+  --color-critical-soft: #fbeae8;
+  --color-warning: #8a5200;
+  --color-warning-soft: #fdf1dc;
+
+  --font-sans: "IBM Plex Sans", "IBM Plex Sans JP", "Hiragino Sans", "Yu Gothic UI", system-ui, sans-serif;
+
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 10px;
+
+  --animate-rise: rise 0.35s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  --animate-mist: mist 4.5s ease-in-out infinite;
+  --animate-beacon: beacon 2s ease-in-out infinite;
+
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes mist {
+    0%, 100% { opacity: 0; transform: translateY(10px); }
+    50% { opacity: 0.6; transform: translateY(-10px); }
+  }
+  @keyframes beacon {
+    0%, 100% { box-shadow: 0 0 0 0 rgb(8 123 113 / 0.45); }
+    50% { box-shadow: 0 0 0 7px rgb(8 123 113 / 0); }
+  }
+}
+
+@layer base {
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body { background: var(--color-paper); color: var(--color-ink); font-size: 15px; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+  h1, h2, h3 { text-wrap: balance; letter-spacing: -0.015em; line-height: 1.2; }
+  :lang(ja) h1, :lang(ja) h2, :lang(ja) h3 { letter-spacing: 0; line-height: 1.4; word-break: auto-phrase; }
+  button, select, [role="button"] { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+  :focus-visible { outline: 2px solid var(--color-teal); outline-offset: 2px; }
+  ::selection { background: var(--color-forest); color: white; }
+  dialog { margin: auto; color: inherit; }
+  dialog::backdrop { background: rgb(12 46 39 / 0.45); }
+}
+
+@utility field {
+  width: 100%;
+  min-height: 42px;
+  border: 1px solid #b9c5bd;
+  border-radius: var(--radius-md);
+  background: white;
+  padding: 0.5rem 0.75rem;
+  color: var(--color-ink);
+  &::placeholder { color: #6b7b76; }
+  &:hover { border-color: #8fa197; }
+  &[aria-invalid="true"] { border-color: var(--color-critical); }
+  &:disabled { background: var(--color-mist); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition: none !important; }
+}
