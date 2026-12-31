@@ -70,6 +70,23 @@ for (const [name, fn] of [
       check(`${kind} ${l} CSV has content`, c.data.length > 400);
     }
   }],
+  ["landing page", async ({ page }) => {
+    for (const [button, lang] of [["English", "en"], ["Nederlands", "nl"], ["日本語", "ja"]]) {
+      await page.goto(BASE);
+      await page.getByRole("button", { name: button, exact: true }).first().click();
+      for (const id of ["dashboard", "inspection", "ticket", "energy", "report"]) {
+        await page.locator(`[data-screen="${id}"]`).click();
+        const image = page.locator(`#screens img[src*="${id}-${id === "inspection" ? "phone" : "desktop"}-${lang}"]:visible`);
+        await image.waitFor();
+        const loaded = await image.evaluate((i) => i.decode().then(() => i.naturalWidth > 0, () => false));
+        if (!loaded) check(`${lang} ${id} screen loads`, false);
+      }
+      check(`landing page shows all five ${lang} screens`, true);
+    }
+    await page.locator('#screens a[href="/app/reports"]').click();
+    await page.waitForURL("**/app/reports");
+    check("screen link opens the page in the demo", true);
+  }],
   ["incident reports", async ({ page }) => {
     for (const id of ["INC-1039", "INC-1040", "INC-1041"]) {
       await open(page, "/app/reports");

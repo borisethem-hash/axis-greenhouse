@@ -6,12 +6,13 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint src tests",
+    "lint": "eslint src tests scripts",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:scenario": "node tests/e2e/scenario.mjs",
     "test:features": "node tests/e2e/features.mjs",
     "test:pages": "node tests/e2e/sweep.mjs",
+    "screens": "node scripts/capture-screens.mjs",
     "check": "npm run typecheck && npm run lint && npm test"
   },
   "dependencies": {

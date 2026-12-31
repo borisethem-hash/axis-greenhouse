@@ -7,9 +7,15 @@ import { LanguageSwitch } from "@/components/shell/controls";
 import { useI18n } from "@/lib/store/prefs";
 
 const ITEMS = [
+  { src: "/media/kinderdijk.webp", title: "The windmills of Kinderdijk", author: "Tarod", source: "https://commons.wikimedia.org/wiki/File:The_windmills_of_Kinderdijk.JPG", licence: "CC BY-SA 3.0 NL", url: "https://creativecommons.org/licenses/by-sa/3.0/nl/deed.en" },
+  { src: "/media/fuji-tea.webp", title: "Obuchi Sasaba", author: "SHori", source: "https://commons.wikimedia.org/wiki/File:Obuchi_Sasaba_cropped_Obuchi_Sasaba.jpg", licence: "CC BY 4.0", url: "https://creativecommons.org/licenses/by/4.0" },
+  { src: "/media/westland.webp", title: "Green houses 's-Gravenzande 2019", author: "Steven Lek", source: "https://commons.wikimedia.org/wiki/File:Green_houses_%27s-Gravenzande_2019.jpg", licence: "CC BY-SA 4.0", url: "https://creativecommons.org/licenses/by-sa/4.0" },
+  { src: "/media/delft.webp", title: "Canal Oude Delft", author: "Ludvig14", source: "https://commons.wikimedia.org/wiki/File:Delft_Oude_Delft_016_6224.jpg", licence: "CC BY-SA 4.0", url: "https://creativecommons.org/licenses/by-sa/4.0" },
+  { src: "/media/matsushima.webp", title: "Cherry blossoms and Matsushima Bay", author: "Makoto_Lab (FIND/47)", source: "https://commons.wikimedia.org/wiki/File:Miyagi-Landscape_of_cherry_blossoms_and_Matsushima_Bay-xl.jpg", licence: "CC BY 4.0", url: "https://creativecommons.org/licenses/by/4.0" },
+  { src: "/media/sendai.webp", title: "Hirose River at Sendai", author: "663highland", source: "https://commons.wikimedia.org/wiki/File:Hirose_river01s3872.jpg", licence: "CC BY 2.5", url: "https://creativecommons.org/licenses/by/2.5" },
+  { src: "/media/strawberry.webp", title: "Strawberry greenhouse", author: "Joi Ito", source: "https://commons.wikimedia.org/wiki/File:Strawberry_greenhouse.jpg", licence: "CC BY 2.0", url: "https://creativecommons.org/licenses/by/2.0" },
   { src: "/media/venlo-facade.webp", title: "Venlo glasshouse façade", author: "Lucas van Oort", source: "https://unsplash.com/photos/TB5LEMHMsx8", licence: "Unsplash License", url: "https://unsplash.com/license" },
   { src: "/media/glasshouse-interior.webp", title: "Tomato rows in a glasshouse", author: "Erwan Hesry", source: "https://unsplash.com/photos/1q75BReKpms", licence: "Unsplash License", url: "https://unsplash.com/license" },
-  { src: "/media/tomato-truss.webp", title: "Tomatoes in a greenhouse", author: "Aleksandrs Karevs", source: "https://unsplash.com/photos/sLXFgGW9xTw", licence: "Unsplash License", url: "https://unsplash.com/license" },
   { src: "/media/anan-japan.webp", title: "Anan-tomato-factory", author: "AreaPhoto", source: "https://commons.wikimedia.org/wiki/File:Anan-tomato-factory.jpg", licence: "CC BY-SA 4.0", url: "https://creativecommons.org/licenses/by-sa/4.0" },
   { src: "/media/hero-poster.webp", title: "Greenhouses near the coast (video)", author: "Mixkit", source: "https://mixkit.co/free-stock-video/greenhouses-near-the-coast-829/", licence: "Mixkit Stock Video Free License", url: "https://mixkit.co/license/" },
 ];

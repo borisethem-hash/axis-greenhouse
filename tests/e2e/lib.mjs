@@ -8,8 +8,8 @@ mkdirSync(SHOTS, { recursive: true });
 export const launch = () => chromium.launch({ channel: process.env.BROWSER_CHANNEL ?? "chrome" });
 
 /** New isolated visitor. Collects anything the browser reports as an error. */
-export async function visitor(browser, { lang = "en", width = 1440, height = 900 } = {}) {
-  const context = await browser.newContext({ viewport: { width, height }, locale: { en: "en-GB", nl: "nl-NL", ja: "ja-JP" }[lang], acceptDownloads: true, reducedMotion: "reduce" });
+export async function visitor(browser, { lang = "en", width = 1440, height = 900, scale = 1 } = {}) {
+  const context = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: scale, locale: { en: "en-GB", nl: "nl-NL", ja: "ja-JP" }[lang], acceptDownloads: true, reducedMotion: "reduce" });
   const page = await context.newPage();
   const errors = [];
   page.on("console", (m) => { if (m.type() === "error") errors.push(`${page.url()} ${m.text()}`); });

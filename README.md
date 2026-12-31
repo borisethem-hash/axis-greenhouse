@@ -40,6 +40,10 @@ Keep the process running with systemd, PM2 or a container, and put a reverse pro
 
 Anyone with the address can open the demo: it has no sign-in. Add access protection at the host if it should stay private.
 
+## Screens on the start page
+
+The start page shows real screens of the application in three languages. After changing the interface, renew them: start the production server on port 3100, run `npm run screens` and build again. This needs Google Chrome.
+
 ## Tests
 
 ```bash
@@ -110,4 +114,4 @@ The specification file mentioned in the brief was not available, so these phases
 
 ## Media
 
-The video and photos come from Mixkit, Unsplash and Wikimedia Commons. Authors, sources and licences are listed on the `/credits` page. Keep that page when you publish the demo: one of the licences (CC BY-SA 4.0) requires attribution. IBM Plex is used under the SIL Open Font License.
+The video and photos come from Mixkit, Unsplash and Wikimedia Commons. Authors, sources and licences are listed on the `/credits` page. Keep that page when you publish the demo: the Creative Commons licences require attribution. IBM Plex is used under the SIL Open Font License.
